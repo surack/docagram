@@ -81,14 +81,3 @@ Designed to keep v1 costs minimal while still validating real authentication, re
 
 ---
 
-## Project Structure & Preview
-
-*(Adjust folder names to match what you upload to GitHub.)*
-
-```text
-├── docagram/            # Core creator & viewer app files / notes
-├── docagram-affiliate/  # Companion affiliate app files / notes
-├── extensions/          # Custom deep link extension (Niotron IDE)
-├── docs/                # Survey summary, feedback notes, architecture
-├── screenshots/         # UI & flow screenshots for both apps
-└── README.md
