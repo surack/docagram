@@ -1,6 +1,6 @@
-# Enotegram (MVP)
+# Docagram (MVP)
 
-> **"YouTube for Study Notes"** — A mobile platform where students share notes online, build a following, and earn ad revenue whenever other students view their notes.
+> **"YouTube for Study Notes"** — A mobile platform where students share notes online, build a following, and earn ad revenue whenever other students view their notes. Includes **Docagram Affiliate**, a companion app that lets users without their own notes earn a share of revenue by sharing other creators' notes.
 
 ![Status](https://img.shields.io/badge/status-archived--mvp-orange)
 ![Platform](https://img.shields.io/badge/platform-Android-green)
@@ -10,7 +10,9 @@
 
 ## Overview
 
-**Enotegram** solves a simple student problem: good study notes are hard to find, and students who spend hours creating them have no easy way to reach a wider audience or earn from their effort.
+**Docagram** solves a simple student problem: good study notes are hard to find, and students who spend hours creating them have no easy way to reach a wider audience or earn from their effort.
+
+To expand reach and let non-creators participate in the ecosystem, the project also includes **Docagram Affiliate** — a companion affiliate app where users who do not have their own notes can share existing uploaded notes using their unique ID and earn a fraction of the generated ad revenue.
 
 This MVP was **solely designed, built, tested, and iterated by one developer** from initial market research through four rounds of user-feedback-driven redesigns.
 
@@ -23,6 +25,7 @@ After validating the core workflow through a pre-development student survey and 
 
 ## Key Features (Working in MVP)
 
+### 1. Docagram (Creator & Viewer App)
 * **Note Sharing & Viewing:** Students can upload/share study notes online and browse notes from other contributors.
 * **Creator Follow & Notifications:** Users can follow note creators and receive notifications whenever new notes are posted (similar to YouTube subscriptions).
 * **Monetization Model (AdMob & Meta Ads):** Ads are displayed while viewing notes, designed to share generated revenue with eligible creators.
@@ -31,6 +34,10 @@ After validating the core workflow through a pre-development student survey and 
   * **10,000 total note views**
 * **Authentication & Real-Time Updates:** User login, profiles, and live state updates powered by Firebase.
 * **Deep Linking:** Custom-built deep link extension allowing direct navigation to specific notes/profiles via shared links.
+
+### 2. Docagram Affiliate (Companion Affiliate App)
+* **Share Without Creating:** Users who do not have their own study notes can browse uploaded notes and share them externally using their **unique affiliate ID**.
+* **Revenue-Share Tracking:** Drives additional views to creators while awarding the referrer a small fraction of the ad revenue generated through their shared links.
 
 ---
 
@@ -45,23 +52,24 @@ This MVP was built around real student feedback rather than assumptions:
 
 ## Tech Stack & Architecture
 
-Designed to keep v1 costs minimal while still validating real authentication, real-time updates, ad integration, and deep linking:
+Designed to keep v1 costs minimal while still validating real authentication, real-time updates, ad integration, affiliate attribution, and deep linking:
 
 | Layer | Technology | Role |
 |---|---|---|
-| **Mobile App** | **Niotron** (Block-based Android builder) | UI, client logic, and ad integration |
-| **Custom Extension** | **Niotron IDE** (Custom Java extension) | Deep linking support built specifically for this MVP |
+| **Mobile Apps** | **Niotron** (Block-based Android builder) | UI, client logic, and ad integration for both **Docagram** and **Docagram Affiliate** |
+| **Custom Extension** | **Niotron IDE** (Custom Java extension) | Deep linking support built specifically for note & affiliate link routing |
 | **Authentication** | **Firebase Authentication** | User sign-up, login, and session handling |
 | **Real-Time Data** | **Firebase Realtime Database** | Live counters, follow states, and notifications |
-| **Primary Data Store & Backend** | **Google Sheets + Google Apps Script** | Lightweight database and API layer for note records and metadata |
-| **Ad Networks** | **Google AdMob & Meta Audience Network** | In-app ad serving for the creator monetisation flow |
+| **Primary Data Store & Backend** | **Google Sheets + Google Apps Script** | Lightweight database and API layer for note records, metadata, and affiliate ID tracking |
+| **Ad Networks** | **Google AdMob & Meta Audience Network** | In-app ad serving for the creator and affiliate monetisation flow |
 
 ---
 
 ## Technical Trade-Offs (Why This Stack?)
 
 * **Google Sheets + Apps Script instead of a dedicated backend:** Kept infrastructure cost near zero during MVP validation while making it easy to inspect and modify data during early user testing.
-* **Niotron + Custom Deep Link Extension:** Enabled rapid visual prototyping and 4 fast feedback-driven redesigns while still supporting custom native functionality where block-based tools fell short.
+* **Niotron + Custom Deep Link Extension:** Enabled rapid visual prototyping and 4 fast feedback-driven redesigns while still supporting custom native functionality (including direct note and referral routing) where block-based tools fell short.
+* **Separate Affiliate App (Docagram Affiliate):** Kept the core creator/viewer experience in Docagram uncluttered while testing a viral referral loop for non-creator students.
 
 ---
 
@@ -69,16 +77,18 @@ Designed to keep v1 costs minimal while still validating real authentication, re
 
 * **Not publicly deployed:** Requires funding for scalable backend migration, dedicated cloud storage, and production ad-network compliance.
 * **Scalability:** Google Sheets + Apps Script works for small MVP test cohorts but would need migration to Firestore/PostgreSQL for public scale.
-* **Automated Payouts:** Monetisation eligibility tracking (100 followers / 10,000 views) is modelled in the MVP; automated bank/UPI creator payouts were deferred beyond v1.
+* **Automated Payouts:** Monetisation eligibility tracking (100 followers / 10,000 views) and affiliate revenue-share logic are modelled in the MVP; automated bank/UPI payouts were deferred beyond v1.
 
 ---
 
 ## Project Structure & Preview
 
-*(Add your repository folders, `.aia` export notes, custom extension source/docs, or screenshots below.)*
+*(Adjust folder names to match what you upload to GitHub.)*
 
 ```text
-├── docs/              # Survey summary, feedback notes, architecture
-├── extensions/        # Custom deep link extension (Niotron IDE)
-├── screenshots/       # App UI & flow screenshots
+├── docagram/            # Core creator & viewer app files / notes
+├── docagram-affiliate/  # Companion affiliate app files / notes
+├── extensions/          # Custom deep link extension (Niotron IDE)
+├── docs/                # Survey summary, feedback notes, architecture
+├── screenshots/         # UI & flow screenshots for both apps
 └── README.md
